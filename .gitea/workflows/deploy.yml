@@ -20,7 +20,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t ${REGISTRY}/${IMAGE_NAME}:${GITEA_SHA} .
+          docker build -t ${REGISTRY}/${IMAGE_NAME}:${{ gitea.sha }} .
 
       - name: Login to Aliyun registry
         run: |
@@ -28,7 +28,7 @@ jobs:
 
       - name: Push Docker image
         run: |
-          docker push ${REGISTRY}/${IMAGE_NAME}:${GITEA_SHA}
+          docker push ${REGISTRY}/${IMAGE_NAME}:${{ gitea.sha }}
 
       - name: Set up kubeconfig
         run: |
@@ -41,7 +41,7 @@ jobs:
             --namespace ${NAMESPACE} \
             --create-namespace \
             --set image.repository=${REGISTRY}/${IMAGE_NAME} \
-            --set image.tag=${GITEA_SHA}
+            --set image.tag=${{ gitea.sha }}
 
     secrets:
       ALIYUN_USERNAME: ${{ secrets.ALIYUN_USERNAME }}
