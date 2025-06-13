@@ -1,0 +1,59 @@
+name: Build & Deploy Go App
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  REGISTRY: crpi-df1e9khcqkds51b0.cn-shanghai.personal.cr.aliyuncs.com
+  IMAGE_NAME: ts-job
+  NAMESPACE: dev
+
+jobs:
+  build-and-deploy:
+    runs-on: docker
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: 1.22
+
+      - name: Build Go binary
+        run: |
+          go mod tidy
+          go build -o app .
+
+      - name: Build Docker image
+        run: |
+          docker build -t ${REGISTRY}/${IMAGE_NAME}:${GITEA_SHA} .
+
+      - name: Login to Aliyun registry
+        run: |
+          echo "${ALIYUN_PASSWORD}" | docker login ${REGISTRY} -u "${ALIYUN_USERNAME}" --password-stdin
+
+      - name: Push Docker image
+        run: |
+          docker push ${REGISTRY}/${IMAGE_NAME}:${GITEA_SHA}
+
+      - name: Set up kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${KUBECONFIG_DATA}" | base64 -d > ~/.kube/config
+
+      - name: Deploy via Helm
+        run: |
+          helm upgrade --install ${IMAGE_NAME} ./helm/${IMAGE_NAME} \
+            --namespace ${NAMESPACE} \
+            --create-namespace \
+            --set image.repository=${REGISTRY}/${IMAGE_NAME} \
+            --set image.tag=${GITEA_SHA}
+
+    secrets:
+      ALIYUN_USERNAME: ${{ secrets.ALIYUN_USERNAME }}
+      ALIYUN_PASSWORD: ${{ secrets.ALIYUN_PASSWORD }}
+      KUBECONFIG_DATA: ${{ secrets.KUBECONFIG_DATA }}
