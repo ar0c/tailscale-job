@@ -1,0 +1,9 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ .Release.Name }}-rewrite
+  namespace: {{ .Release.Namespace }}
+spec:
+  replacePathRegex:
+    regex: "^{{ .Values.ingress.path }}/?(.*)"
+    replacement: "/$1"

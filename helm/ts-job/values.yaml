@@ -1,0 +1,12 @@
+replicaCount: 1
+
+image:
+  repository: crpi-df1e9khcqkds51b0.cn-shanghai.personal.cr.aliyuncs.com/ts-job
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  port: 8080 
+
+ingress:
+  path: /ts

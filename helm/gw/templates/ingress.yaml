@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dev-ingress
+  namespace: dev
+spec:
+  ingressClassName: traefik  # 你的 ingress class 名称
+  tls:
+    - secretName: ar0c-tls  # 引用 TLS Secret 名称
+      hosts: 
+        - api.ar0c.com  
+  rules:
+  - host: api.ar0c.com
+    http:
+      paths:
+      - path: /ts
+        pathType: Prefix
+        backend:
+          service:
+            name: ts-job
+            port:
+              number: 8080  # 确保端口号与 Service 中的端口一致
