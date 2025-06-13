@@ -44,6 +44,6 @@ jobs:
             --set image.tag=${{ gitea.sha }}
 
     secrets:
-      ALIYUN_USERNAME: ${{ secrets.ALIYUN_USERNAME }}
+      ALIYUN_USERNAME: ${{ vars.ALIYUN_USERNAME }}
       ALIYUN_PASSWORD: ${{ secrets.ALIYUN_PASSWORD }}
-      KUBECONFIG_DATA: ${{ secrets.KUBECONFIG_DATA }}
+      KUBECONFIG_DATA: ${{ vars.KUBECONFIG_DATA }}
