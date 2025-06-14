@@ -18,9 +18,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
+      - name: print vars
+        run: |
+          echo "github sha ${{ github.sha }}"
+          echo "gitea sha ${{ gitea.sha }}"
+
       - name: Build Docker image
         run: |
-          docker build -t ${REGISTRY}/${IMAGE_NAME}:${{ gitea.sha }} .
+          docker build -t ${REGISTRY}/${IMAGE_NAME}:${{ github.sha }} .
 
       - name: Login to Aliyun registry
         run: |
@@ -43,7 +48,7 @@ jobs:
             --set image.repository=${REGISTRY}/${IMAGE_NAME} \
             --set image.tag=${{ gitea.sha }}
 
-    secrets:
-      ALIYUN_USERNAME: ${{ vars.ALIYUN_USERNAME }}
-      ALIYUN_PASSWORD: ${{ secrets.ALIYUN_PASSWORD }}
-      KUBECONFIG_DATA: ${{ vars.KUBECONFIG_DATA }}
+    # secrets:
+    #   ALIYUN_USERNAME: ${{ vars.ALIYUN_USERNAME }}
+    #   ALIYUN_PASSWORD: ${{ secrets.ALIYUN_PASSWORD }}
+    #   KUBECONFIG_DATA: ${{ vars.KUBECONFIG_DATA }}
