@@ -33,7 +33,7 @@ jobs:
 
       - name: Push Docker image
         run: |
-          docker push ${REGISTRY}/${IMAGE_NAME}:${{ gitea.sha }}
+          docker push ${REGISTRY}/${IMAGE_NAME}:${{ github.sha }}
 
       - name: Set up kubeconfig
         run: |
