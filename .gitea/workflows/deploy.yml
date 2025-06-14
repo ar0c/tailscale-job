@@ -6,7 +6,7 @@ on:
       - main
 
 env:
-  REGISTRY: crpi-df1e9khcqkds51b0.cn-shanghai.personal.cr.aliyuncs.com
+  REGISTRY: crpi-df1e9khcqkds51b0.cn-shanghai.personal.cr.aliyuncs.com/ar0c
   IMAGE_NAME: ts-job
   NAMESPACE: dev
 
