@@ -24,7 +24,7 @@ jobs:
 
       - name: Login to Aliyun registry
         run: |
-          echo "${ALIYUN_PASSWORD}" | docker login ${REGISTRY} -u "${ALIYUN_USERNAME}" --password-stdin
+          echo "${{ secrets.ALIYUN_PASSWORD }}" | docker login ${REGISTRY} -u "${{ secrets.ALIYUN_USERNAME }}" --password-stdin
 
       - name: Push Docker image
         run: |
@@ -33,7 +33,7 @@ jobs:
       - name: Set up kubeconfig
         run: |
           mkdir -p ~/.kube
-          echo "${KUBECONFIG_DATA}" | base64 -d > ~/.kube/config
+          echo "${{ secrets.KUBECONFIG_DATA }}" | base64 -d > ~/.kube/config
 
       - name: Deploy via Helm
         run: |
